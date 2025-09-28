@@ -1,0 +1,97 @@
+/*
+ * fsm_automatic.c
+ *
+ *  Created on: Jan 10, 2025
+ *      Author: User
+ */
+
+
+#include "fsm_automatic.h"
+#include "global.h"
+//#include "lcd.h"
+#include "7seg_display.h"
+
+void fsm_automatic_run() {
+	//lcd_goto_XY(0, 0);
+	//lcd_send_string("Mode 1");
+	switch(status) {
+	case INIT:
+		clearAllLED();
+		initTimer();
+		status = AUTO_RED;
+		setTimer1(500);
+		break;
+	case AUTO_RED:
+		//lcd_goto_XY(1, 0);
+		//lcd_send_string("LCD Testing");
+		display7Seg01(timer0[0]);
+		display7Seg23(timer1[0]);
+		clearAllLED0();
+		HAL_GPIO_WritePin(RED0_GPIO_Port, RED0_Pin, GPIO_PIN_RESET);
+
+		if (timer1_flag == 1) {
+			status = AUTO_GREEN;
+			setTimer1(300);
+		}
+
+		if (isButton1Pressed() == 1) {
+			status = MAN_RED;		// Mode 2
+			setTimer1(1000);
+			setTimer3(50);
+		}
+		break;
+
+	case AUTO_YELLOW:
+		//lcd_goto_XY(1, 0);
+		//lcd_send_string("LCD Testing");
+		display7Seg01(timer0[1]);
+		display7Seg23(timer1[1]);
+		clearAllLED0();
+		HAL_GPIO_WritePin(YELLOW0_GPIO_Port, YELLOW0_Pin, GPIO_PIN_RESET);
+
+		if (timer1_flag == 1) {
+			status = AUTO_GREEN;
+			setTimer1(200);
+		}
+
+		if (isButton1Pressed() == 1) {
+			status = MAN_RED;		// Mode 2
+			setTimer1(1000);
+		}
+
+		if (isButton2Pressed() == 1) {
+			timer0[1]++;
+			timer1[1]++;
+		}
+
+		break;
+
+	case AUTO_GREEN:
+		//lcd_goto_XY(1, 0);
+		//lcd_send_string("LCD Testing");
+		display7Seg01(timer0[2]);
+		display7Seg23(timer0[2]);
+		clearAllLED0();
+		HAL_GPIO_WritePin(GREEN0_GPIO_Port, GREEN0_Pin, GPIO_PIN_RESET);
+
+		if (timer1_flag == 1) {
+			status = AUTO_RED;
+			setTimer1(500);
+		}
+
+		if (isButton1Pressed() == 1) {
+			status = MAN_RED;		// Mode 2
+			setTimer1(1000);
+		}
+
+		if (isButton2Pressed() == 1) {
+			timer0[2]++;
+			timer1[2]++;
+		}
+
+		break;
+
+	default:
+		break;
+	}
+}

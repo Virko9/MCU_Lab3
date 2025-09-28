@@ -1,0 +1,42 @@
+/*
+ * global.c
+ *
+ *  Created on: Jan 10, 2025
+ *      Author: User
+ */
+
+
+#include "global.h"
+
+int status0 = 0;
+int status1 = 0;
+
+void clearAllLED() {
+	HAL_GPIO_WritePin(GPIOA, RED0_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, GREEN0_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, YELLOW0_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, RED1_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, GREEN1_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, YELLOW1_Pin, GPIO_PIN_SET);
+}
+
+void clearAllLED0() {
+	HAL_GPIO_WritePin(GPIOA, RED0_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, GREEN0_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, YELLOW0_Pin, GPIO_PIN_SET);
+}
+
+void clearAllLED1() {
+	HAL_GPIO_WritePin(GPIOA, RED1_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, GREEN1_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, YELLOW1_Pin, GPIO_PIN_SET);
+}
+
+int timer0[3] = {0, 0, 0};
+int timer1[3] = {0, 0, 0};
+
+void initTimer(){
+	timer0[0] = timer1[0] = 5;		// RED duration
+	timer0[1] = timer1[1] = 2;		// YELLOW duration
+	timer0[2] = timer1[2] = 3;		// GREEN duration
+}

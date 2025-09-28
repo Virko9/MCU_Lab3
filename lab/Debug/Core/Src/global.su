@@ -1,0 +1,4 @@
+global.c:15:6:clearAllLED	8	static
+global.c:24:6:clearAllLED0	8	static
+global.c:30:6:clearAllLED1	8	static
+global.c:39:6:initTimer	4	static
